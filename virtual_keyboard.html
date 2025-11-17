@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Virtual Keyboard</title>
+    <style>
+  body {
+    background-color: #f0f4f8;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .input-display {
+    width: 90%;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  .keyboard {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+    max-width: 600px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .keyboard > div {
+    padding: 15px 0;
+    text-align: center;
+    background-color: #e0e7ff;
+    border-radius: 6px;
+    font-weight: bold;
+    user-select: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .keyboard > div:hover {
+    background-color: #c7d2fe;
+  }
+
+  .keyboard > div:nth-last-child(2) {
+    grid-column: span 3;
+    background-color: #f3f4f6;
+  }
+
+  .keyboard > div:last-child {
+    grid-column: span 2;
+    background-color: #fecaca;
+  }
+</style>
+
+  </head>
+  <body>
+
+    <div class="input-display">
+      <input type="text" readonly/>
+    </div>
+
+
+    <div class="keyboard">
+   
+      <div onclick="fun('A')">A</div>
+      <div onclick="fun('B')">B</div>
+      <div onclick="fun('C')">C</div>
+      <div onclick="fun('D')">D</div>
+      <div onclick="fun('E')">E</div>
+      <div onclick="fun('F')">F</div>
+      <div onclick="fun('G')">G</div>
+      <div onclick="fun('H')">H</div>
+      <div onclick="fun('I')">I</div>
+      <div onclick="fun('J')">J</div>
+      <div onclick="fun('K')">K</div>
+      <div onclick="fun('L')">L</div>
+      <div onclick="fun('M')">M</div>
+      <div onclick="fun('N')">N</div>
+      <div onclick="fun('O')">O</div>
+      <div onclick="fun('P')">P</div>
+      <div onclick="fun('Q')">Q</div>
+      <div onclick="fun('R')">R</div>
+      <div onclick="fun('S')">S</div>
+      <div onclick="fun('T')">T</div>
+      <div onclick="fun('U')">U</div>
+      <div onclick="fun('V')">V</div>
+      <div onclick="fun('W')">W</div>
+      <div onclick="fun('X')">X</div>
+      <div onclick="fun('Y')">Y</div>
+      <div onclick="fun('Z')">Z</div>
+
+
+      <div onclick="fun('0')">0</div>
+      <div onclick="fun('1')">1</div>
+      <div onclick="fun('2')">2</div>
+      <div onclick="fun('3')">3</div>
+      <div onclick="fun('4')">4</div>
+      <div onclick="fun('5')">5</div>
+      <div onclick="fun('6')">6</div>
+      <div onclick="fun('7')">7</div>
+      <div onclick="fun('8')">8</div>
+      <div onclick="fun('9')">9</div>
+      <div onclick="fun(' ')">Space</div>
+
+      <div onclick="del()">Backspace</div>
+      
+    </div>
+    <script>
+        let ipr=document.getElementsByTagName("input")[0]
+        let s=" "
+        let fun=(ch)=>{
+            s=s+ch
+            ipr.value=s
+            if (ch==" ")
+        {
+            s=s+" "
+            ipr.value=s
+        }
+            
+        }
+         function del(){
+                s=s.slice(0,-1)
+                ipr.value=s
+        }
+
+    </script>
+  </body>
+</html>
